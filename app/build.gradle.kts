@@ -11,9 +11,24 @@ android {
         applicationId = "hu.prophet.glassicons"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3.0"
+        versionCode = 5
+        versionName = "1.4.0"
     }
+
+    // Two icon packs from one project: white symbols, and symbols in each app's colour.
+    flavorDimensions += "style"
+    productFlavors {
+        create("mono") {
+            dimension = "style"
+            resValue("string", "app_name", "GlassIcons")
+        }
+        create("color") {
+            dimension = "style"
+            applicationIdSuffix = ".color"
+            resValue("string", "app_name", "GlassIcons Color")
+        }
+    }
+    buildFeatures { resValues = true }
 
     buildTypes {
         release {

@@ -7,6 +7,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gear import gear, aperture, squircle
 
 S = 512
+
+def play(cx, cy, h, color="#000"):
+    """Play triangle whose centroid sits exactly on (cx, cy), with rounded corners."""
+    w = h * 0.87
+    x0, x1 = cx - w / 3, cx + 2 * w / 3
+    return (f'<path fill="{color}" stroke="{color}" stroke-width="16" stroke-linejoin="round" '
+            f'd="M{x0:.1f} {cy - h / 2:.1f}L{x1:.1f} {cy:.1f}L{x0:.1f} {cy + h / 2:.1f}Z"/>')
+
 W = 'fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"'
 W22 = W.replace('width="30"', 'width="22"')
 H = 'fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"'
@@ -31,10 +39,10 @@ G = {
  "browser": f'<circle cx="256" cy="256" r="134" {F}/><path {K} d="M322 190l-38 94-94 38 38-94z"/><circle cx="256" cy="256" r="16" {F}/>',
  "mail": f'<rect x="112" y="156" width="288" height="204" rx="40" {F}/><path {H} d="M140 190l116 86 116-86"/>',
  "maps": f'<path {F} d="M116 172l92-34 96 32 92-34v206l-92 34-96-32-92 34z"/><path {H} d="M208 150v196M304 182v196" stroke-width="16"/>',
- "store": f'<path {F} d="M150 190h212l-14 170c-2 18-16 30-34 30H198c-18 0-32-12-34-30z"/><path {W} d="M206 214v-40c0-28 22-50 50-50s50 22 50 50v40"/><path {K} d="M232 262v84c0 6 6 10 12 6l62-42c4-4 4-10 0-12l-62-42c-6-4-12 0-12 6z"/>',
+ "store": f'<path {F} d="M150 190h212l-14 170c-2 18-16 30-34 30H198c-18 0-32-12-34-30z"/><path {W} d="M206 214v-40c0-28 22-50 50-50s50 22 50 50v40"/>{play(256, 298, 78)}',
  "shopping": f'<path {F} d="M150 190h212l-14 170c-2 18-16 30-34 30H198c-18 0-32-12-34-30z"/><path {W} d="M206 214v-40c0-28 22-50 50-50s50 22 50 50v40"/>',
  "recorder": f'<rect x="208" y="116" width="96" height="180" rx="48" {F}/><path {W} d="M160 254c0 54 42 96 96 96s96-42 96-96M256 350v42"/>',
- "video": f'<rect x="112" y="150" width="288" height="212" rx="48" {F}/><path {K} d="M228 206v100c0 8 8 12 14 8l76-50c6-4 6-12 0-16l-76-50c-6-4-14 0-14 8z"/>',
+ "video": f'<rect x="112" y="150" width="288" height="212" rx="48" {F}/>{play(256, 256, 96)}',
  "themes": f'<path {F} d="M256 120c-76 0-138 58-138 132 0 68 54 140 122 140 30 0 36-24 26-42-8-16 0-36 22-36h40c46 0 78-32 78-72 0-68-66-122-150-122z"/><g {K}><circle cx="188" cy="238" r="21"/><circle cx="234" cy="182" r="21"/><circle cx="304" cy="188" r="21"/></g>',
  "wallet": f'<rect x="116" y="156" width="280" height="208" rx="42" {F}/><path {H} d="M116 214h280"/><rect x="300" y="258" width="72" height="46" rx="23" {K}/>',
  "security": f'<path {F} d="M256 114l124 44v90c0 80-52 134-124 154-72-20-124-74-124-154v-90z"/><path {H} d="M204 256l38 38 68-72" stroke-width="28"/>',
@@ -44,7 +52,7 @@ G = {
  "keyboard": f'<rect x="100" y="160" width="312" height="192" rx="40" {F}/><g {K}><circle cx="160" cy="216" r="15"/><circle cx="210" cy="216" r="15"/><circle cx="260" cy="216" r="15"/><circle cx="310" cy="216" r="15"/><circle cx="356" cy="216" r="15"/><circle cx="184" cy="262" r="15"/><circle cx="234" cy="262" r="15"/><circle cx="284" cy="262" r="15"/><circle cx="334" cy="262" r="15"/><rect x="186" y="294" width="140" height="28" rx="14"/></g>',
  "videocall": f'<rect x="96" y="166" width="228" height="180" rx="44" {F}/><path {F} d="M340 232l64-40c8-4 16 2 16 10v108c0 8-8 14-16 10l-64-40z"/>',
  "gamepad": f'<path {F} d="M168 170h176c48 0 84 36 92 82l14 82c6 36-34 60-60 36l-46-44H168l-46 44c-26 24-66 0-60-36l14-82c8-46 44-82 92-82z"/><path {H} d="M176 232v56M148 260h56"/><g {K}><circle cx="328" cy="236" r="16"/><circle cx="364" cy="272" r="16"/></g>',
- "tv": f'<rect x="96" y="140" width="320" height="210" rx="40" {F}/><path {W} d="M196 392h120"/><path {K} d="M232 200v90c0 8 8 12 14 8l68-44c6-4 6-12 0-16l-68-46c-6-4-14 0-14 8z"/>',
+ "tv": f'<rect x="96" y="140" width="320" height="210" rx="40" {F}/><path {W} d="M196 392h120"/>{play(256, 245, 88)}',
  "food": f'<path {F} d="M128 236c0-62 58-104 128-104s128 42 128 104z"/><rect x="116" y="256" width="280" height="36" rx="18" {F}/><path {F} d="M128 312h256v12c0 34-28 60-62 60H190c-34 0-62-26-62-60z"/><g {K}><circle cx="208" cy="186" r="9"/><circle cx="256" cy="172" r="9"/><circle cx="304" cy="186" r="9"/></g>',
  "bank": f'<rect x="100" y="152" width="312" height="208" rx="40" {F}/><path {H} d="M100 212h312" stroke-width="30"/><rect x="140" y="282" width="92" height="30" rx="15" {K}/>',
  "fuel": f'<path {F} d="M150 150c0-20 16-36 36-36h104c20 0 36 16 36 36v240H150z"/><rect x="182" y="148" width="112" height="76" rx="16" {K}/><path {W} d="M326 210l40 34v108c0 16 14 26 26 22 10-4 14-12 14-22V230l-30-40" stroke-width="24"/><rect x="128" y="372" width="220" height="30" rx="15" {F}/>',
@@ -61,7 +69,7 @@ G = {
  "remote": f'<rect x="190" y="100" width="132" height="312" rx="48" {F}/><g {K}><circle cx="256" cy="172" r="30"/><circle cx="228" cy="258" r="14"/><circle cx="284" cy="258" r="14"/><circle cx="228" cy="306" r="14"/><circle cx="284" cy="306" r="14"/></g>',
  "smarthome": f'<path {F} d="M256 112L104 236c-10 8-4 24 8 24h24v108c0 14 12 26 26 26h188c14 0 26-12 26-26V260h24c12 0 18-16 8-24z"/><path {H} d="M206 298c28-28 72-28 100 0M228 330c16-14 40-14 56 0" stroke-width="18"/>',
  "password": f'<circle cx="190" cy="256" r="82" {F}/><circle cx="170" cy="256" r="26" {K}/><path {W} d="M262 256h142M356 256v52M400 256v36" stroke-width="34"/>',
- "radio": f'<rect x="100" y="188" width="312" height="200" rx="40" {F}/><path {W} d="M156 186l170-62" stroke-width="22"/><circle cx="318" cy="288" r="50" {K}/><path {H} d="M144 248h94M144 290h94M144 332h94" stroke-width="16"/>',
+ "radio": f'<rect x="100" y="188" width="312" height="200" rx="40" {F}/><path {W} d="M156 186l170-62" stroke-width="22"/><path fill="none" stroke="#000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M306 262l26-20v100"/><path {H} d="M144 248h94M144 290h94M144 332h94" stroke-width="16"/>',
  "compass": f'<circle cx="256" cy="256" r="134" {F}/><path {K} d="M256 140l38 116h-76z"/><path fill="#000" opacity=".45" d="M256 372l-38-116h76z"/>',
  "car": f'<path {F} d="M170 158h172c16 0 30 10 36 24l28 70c20 8 34 28 34 50v54c0 14-12 26-26 26h-18v20c0 12-10 22-22 22h-20c-12 0-22-10-22-22v-20H180v20c0 12-10 22-22 22h-20c-12 0-22-10-22-22v-20H98c-14 0-26-12-26-26v-54c0-22 14-42 34-50l28-70c6-14 20-24 36-24z" transform="translate(28 0) scale(.9 1)"/><path {K} d="M176 194h160l20 54H156z" transform="translate(28 0) scale(.9 1)"/><g {K}><circle cx="174" cy="304" r="20"/><circle cx="338" cy="304" r="20"/></g>',
  "simcard": f'<path {F} d="M196 104h116l64 64v200c0 22-18 40-40 40H196c-22 0-40-18-40-40V144c0-22 18-40 40-40z"/><rect x="200" y="236" width="112" height="120" rx="20" {K}/><path {F} d="M216 262h80M216 296h80M216 330h80M256 250v94" stroke="#fff" stroke-width="12"/>',
@@ -73,7 +81,7 @@ G = {
  "briefcase": f'<path {W} d="M202 164v-14c0-16 12-28 28-28h52c16 0 28 12 28 28v14"/><rect x="104" y="164" width="304" height="224" rx="40" {F}/><path {H} d="M104 260h304" stroke-width="18"/><rect x="232" y="242" width="48" height="40" rx="12" {F}/>',
  "code": f'<path {W} d="M196 166l-90 90 90 90M316 166l90 90-90 90" stroke-width="36"/><path {W} d="M284 140l-56 232" stroke-width="30"/>',
  "search": f'<circle cx="230" cy="230" r="104" {F}/><circle cx="230" cy="230" r="62" {K}/><path {W} d="M310 310l86 86" stroke-width="44"/>',
- "monitor": f'<rect x="92" y="122" width="328" height="220" rx="36" {F}/><path {W} d="M256 342v46M188 392h136"/><path {K} d="M234 194l70 38-70 38z"/>',
+ "monitor": f'<rect x="92" y="122" width="328" height="220" rx="36" {F}/><path {W} d="M256 342v46M188 392h136"/>{play(256, 232, 70)}',
  "compare": f'<rect x="96" y="140" width="320" height="232" rx="40" {F}/><rect x="256" y="160" width="140" height="192" rx="24" {K}/><path {W} d="M256 116v280" stroke-width="22"/>',
  "hourglass": f'<path {F} d="M160 112h192v30c0 52-30 88-66 114 36 26 66 62 66 114v30H160v-30c0-52 30-88 66-114-36-26-66-62-66-114z"/><path {K} d="M196 150h120c-4 34-26 58-60 78-34-20-56-44-60-78zM206 362c6-30 26-50 50-64 24 14 44 34 50 64z"/>',
  "battery": f'<rect x="160" y="132" width="192" height="276" rx="40" {F}/><rect x="216" y="100" width="80" height="44" rx="14" {F}/><path {K} d="M272 168l-64 100h46l-14 100 70-112h-48z"/>',
@@ -85,7 +93,7 @@ G = {
  "frame": f'<rect x="168" y="96" width="176" height="320" rx="42" {F}/><rect x="190" y="138" width="132" height="236" rx="18" {K}/><path {W} d="M122 160v-20c0-22 18-40 40-40M390 352v20c0 22-18 40-40 40" stroke-width="18"/>',
  "cast": f'<rect x="112" y="152" width="288" height="212" rx="40" {F}/><path {H} d="M150 316c22 0 40 18 40 40M150 270c48 0 86 38 86 86" stroke-width="20"/><circle cx="156" cy="350" r="12" {K}/>',
  # ---------- own apps ----------
- "lucent": f'<circle cx="256" cy="256" r="136" {F}/><path {K} d="M226 190v132c0 8 10 14 16 8l96-66c6-4 6-12 0-16l-96-66c-6-4-16 0-16 8z"/>',
+ "lucent": f'<circle cx="256" cy="256" r="136" {F}/>{play(256, 256, 118)}',
  "lyra": f'<path {F} d="M232 144l70-16c10-2 18 6 18 14v40c0 8-6 14-12 16l-50 12v138c0 34-30 58-64 58-30 0-54-20-54-48s28-50 62-50c6 0 12 0 16 2V162c0-8 6-16 14-18z"/><path {W22} d="M318 266c18 18 18 50 0 68M356 236c34 34 34 94 0 128"/>',
  "vitra": f'<rect x="100" y="160" width="312" height="192" rx="40" {F}/><g {K}><rect x="140" y="200" width="36" height="32" rx="10"/><rect x="190" y="200" width="36" height="32" rx="10"/><rect x="240" y="200" width="36" height="32" rx="10"/><rect x="290" y="200" width="36" height="32" rx="10"/><rect x="340" y="200" width="36" height="32" rx="10"/><rect x="164" y="246" width="36" height="32" rx="10"/><rect x="214" y="246" width="36" height="32" rx="10"/><rect x="264" y="246" width="36" height="32" rx="10"/><rect x="314" y="246" width="36" height="32" rx="10"/><rect x="190" y="292" width="132" height="30" rx="12"/></g>',
  "iris": f'<circle cx="256" cy="256" r="136" {F}/><g fill="none" stroke="#000" stroke-width="18" stroke-linecap="round">{aperture(256,256,104)}</g><circle cx="256" cy="256" r="104" fill="none" stroke="#000" stroke-width="14"/>',
@@ -105,8 +113,21 @@ def dedupe(glyph):
         return tag
     return re.sub(r"<[^>]+>", fix, glyph)
 
-def svg(glyph):
+def shade(hexc, f):
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    if f > 0:
+        r, g, b = (round(c + (255 - c) * f) for c in (r, g, b))
+    else:
+        r, g, b = (round(c * (1 + f)) for c in (r, g, b))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+def svg(glyph, color=None):
     glyph = dedupe(glyph)
+    if color:
+        stops = (f'<stop offset="0" stop-color="{shade(color, .35)}"/><stop offset=".55" stop-color="{color}"/>'
+                 f'<stop offset="1" stop-color="{shade(color, -.22)}"/>')
+    else:
+        stops = '<stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F3F6"/><stop offset="1" stop-color="#C4C9D2"/>'
     outer = squircle(S, 10)
     inner = squircle(S, 24)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">
@@ -115,7 +136,7 @@ def svg(glyph):
  <radialGradient id="sheen" cx=".28" cy=".08" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
  <linearGradient id="rimIn" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
- <linearGradient id="glyph" x1="0" y1="100" x2="0" y2="412" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F3F6"/><stop offset="1" stop-color="#C4C9D2"/></linearGradient>
+ <linearGradient id="glyph" x1="0" y1="100" x2="0" y2="412" gradientUnits="userSpaceOnUse">{stops}</linearGradient>
  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{S}" height="{S}"><rect width="{S}" height="{S}" fill="#000"/>{glyph}</mask>
  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="10" result="b"/><feFlood flood-color="#000" flood-opacity=".35"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <clipPath id="cl"><path d="{outer}"/></clipPath>
@@ -145,8 +166,12 @@ if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(f"{out}/svg", exist_ok=True)
     os.makedirs(f"{out}/png", exist_ok=True)
+    from colors import C, DEFAULT
+    os.makedirs(f"{out}/svg_color", exist_ok=True)
+    os.makedirs(f"{out}/png_color", exist_ok=True)
     for name, g in G.items():
         render(f"{out}/svg/{name}.svg", f"{out}/png/{name}.png", svg(g))
+        render(f"{out}/svg_color/{name}.svg", f"{out}/png_color/{name}.png", svg(g, C.get(name, DEFAULT)))
     render(f"{out}/svg/iconback.svg", f"{out}/png/iconback.png", back_svg())
     render(f"{out}/svg/iconupon.svg", f"{out}/png/iconupon.png", upon_svg())
     print(len(G), "icons")

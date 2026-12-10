@@ -24,7 +24,8 @@ jobs:
         run: |
           V=$(grep versionName app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
           echo "VERSION=$V" >> $GITHUB_ENV
-          mv app/build/outputs/apk/release/app-release.apk "GlassIcons-$V.apk"
+          mv app/build/outputs/apk/mono/release/app-mono-release.apk "GlassIcons-$V.apk"
+          mv app/build/outputs/apk/color/release/app-color-release.apk "GlassIcons-Color-$V.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: GlassIcons-apk

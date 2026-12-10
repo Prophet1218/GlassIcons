@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="version_line">Verzió %1$s · %2$d ikon</string>
-    <string name="how_to_apply">A launcher ikonbeállításaiban tudod bekapcsolni (Kezdőképernyő → Ikonstílus / Ikoncsomag → Glass Icons).</string>
+    <string name="how_to_apply">A launcher ikonbeállításaiban tudod bekapcsolni (Kezdőképernyő → Ikonstílus / Ikoncsomag → GlassIcons).</string>
     <string name="icons_title">Ikonok (%d)</string>
     <string name="apps_title">Appok a telefonon</string>
     <string name="apps_summary">%2$d appból %1$d kapott üveg ikont</string>
