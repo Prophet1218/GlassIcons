@@ -9,14 +9,20 @@ S = 512
 FONT = "Inter Display"
 
 def bbox(svg_text, threshold=24):
-    """Bounding box (x0, y0, x1, y1) of everything drawn in an SVG, in 512-box units."""
+    """Bounding box (x0, y0, x1, y1) of everything drawn in an SVG, in 512-box units
+    (measured on a canvas twice as large, so shapes running past the edge are counted too)."""
+    svg_text = svg_text.replace(f'viewBox="0 0 {S} {S}" width="{S}" height="{S}"',
+                                f'viewBox="-{S // 2} -{S // 2} {2 * S} {2 * S}" width="{2 * S}" height="{2 * S}"', 1)
     with tempfile.TemporaryDirectory() as d:
         src, png = os.path.join(d, "a.svg"), os.path.join(d, "a.png")
         open(src, "w").write(svg_text)
-        subprocess.run(["rsvg-convert", "-w", str(S), "-h", str(S), src, "-o", png], check=True)
+        subprocess.run(["rsvg-convert", "-w", str(2 * S), "-h", str(2 * S), src, "-o", png], check=True)
         a = Image.open(png).convert("RGBA").split()[3].point(lambda v: 255 if v > threshold else 0)
-        return a.getbbox()
+        b = a.getbbox()
+        return tuple(v - S // 2 for v in b) if b else None
 
+
+MAX_SIZE = 352   # largest side of a whole composition
 
 class Icon:
     def __init__(self, top, bot):
@@ -24,6 +30,7 @@ class Icon:
         self.defs, self.body, self.drawn, self.n = [], [], [], 0
         self.layout = []
         self.autocenter = True
+        self.nudge = (0, 0)
 
     def _id(self, p):
         self.n += 1
@@ -37,7 +44,7 @@ class Icon:
     def solid(self, shape, fill, shadow=True):
         """shape: svg elements without fill (fill applied through a mask)."""
         m = self._id("m")
-        self.defs.append(f'<mask id="{m}" maskUnits="userSpaceOnUse" x="0" y="0" width="{S}" height="{S}"><g fill="#fff" stroke="#fff">{shape}</g></mask>')
+        self.defs.append(f'<mask id="{m}" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1536" height="1536"><g fill="#fff" stroke="#fff">{shape}</g></mask>')
         self.layout.append(f'<g fill="#fff" stroke="#fff">{shape}</g>')
         el = f'<rect width="{S}" height="{S}" fill="{fill}" mask="url(#{m})"/>'
         self.body.append(f'<g filter="url(#sh)">{el}</g>' if shadow else el)
@@ -46,7 +53,7 @@ class Icon:
     def glass(self, shape, tint="#FFFFFF", alpha=(.78, .48)):
         """Frosted glass layer: blurs what is behind it, milky fill, bright rim from the top."""
         m = self._id("m")
-        self.defs.append(f'<mask id="{m}" maskUnits="userSpaceOnUse" x="0" y="0" width="{S}" height="{S}"><g fill="#fff" stroke="#fff">{shape}</g></mask>')
+        self.defs.append(f'<mask id="{m}" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1536" height="1536"><g fill="#fff" stroke="#fff">{shape}</g></mask>')
         self.layout.append(f'<g fill="#fff" stroke="#fff">{shape}</g>')
         g = self._id("f")
         self.defs.append(f'<linearGradient id="{g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tint}" stop-opacity="{alpha[0]}"/><stop offset="1" stop-color="{tint}" stop-opacity="{alpha[1]}"/></linearGradient>')
@@ -66,19 +73,21 @@ class Icon:
         self.drawn.append(svg)
 
     def offset(self):
-        """How far the drawing must move so its bounding box sits in the middle of the tile."""
+        """Transform that puts the drawing's bounding box in the middle of the tile and,
+        if it is too big, shrinks it so nothing runs off the edge."""
         if not self.autocenter:
-            return 0, 0
+            return ""
         box = bbox(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">'
                    f'<defs>{"".join(d for d in self.defs if d.startswith("<linear"))}</defs>{"".join(self.layout)}</svg>')
         if not box:
-            return 0, 0
+            return ""
         x0, y0, x1, y1 = box
-        return round(S / 2 - (x0 + x1) / 2), round(S / 2 - (y0 + y1) / 2)
+        k = min(1.0, MAX_SIZE / max(x1 - x0, y1 - y0))
+        return f"translate({S / 2} {S / 2}) scale({k:.3f}) translate({-(x0 + x1) / 2:.1f} {-(y0 + y1) / 2:.1f})"
 
     def svg(self):
         outer = squircle(S, 0)
-        dx, dy = self.offset()
+        tf = self.offset()
         return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{self.top}"/><stop offset="1" stop-color="{self.bot}"/></linearGradient>
@@ -92,7 +101,7 @@ class Icon:
  {"".join(self.defs)}
 </defs>
 <path d="{outer}" fill="url(#bg)"/>
-<g clip-path="url(#cl)"><rect width="{S}" height="{S}" fill="url(#gloss)"/><g transform="translate({dx} {dy})">{"".join(self.body)}</g></g>
+<g clip-path="url(#cl)"><rect width="{S}" height="{S}" fill="url(#gloss)"/><g transform="translate({self.nudge[0]} {self.nudge[1]}) {tf}">{"".join(self.body)}</g></g>
 </svg>'''
 
 def T(x, y, s, size, fill, weight="bold", anchor="middle"):
@@ -156,6 +165,7 @@ def _():
 @make("camera", "Camera")
 def _():
     i = Icon("#45454D", "#101014")
+    i.solid('<rect x="300" y="96" width="96" height="70" rx="20"/>', i.grad("#FFE27A", "#FFB020"), shadow=False)   # flash
     i.glass('<path d="M150 176h40l24-40h84l24 40h40c30 0 54 24 54 54v126c0 30-24 54-54 54H150c-30 0-54-24-54-54V230c0-30 24-54 54-54z"/>', alpha=(.55, .30))
     i.solid('<circle cx="256" cy="292" r="78"/>', i.grad("#7C5CFF", "#0B1A4A", 1, 1))
     i.raw('<circle cx="256" cy="292" r="40" fill="#05070F"/><ellipse cx="232" cy="266" rx="24" ry="13" fill="#fff" opacity=".55" transform="rotate(-30 232 266)"/><circle cx="376" cy="224" r="13" fill="#FFD60A"/>')
@@ -253,24 +263,60 @@ def _accent(h):
 TARGET = 296   # largest side of a symbol, so every icon has the same visual size
 
 def generic(name):
-    col = C.get(name, DEFAULT)
-    glyph = _m.dedupe(_m.G[name])
+    from ios26_specs import SPEC
+    spec = SPEC.get(name, {})
+    col = spec.get("color") or C.get(name, DEFAULT)
+    glyph = _m.dedupe(spec.get("glass") or _m.G[name])
     if _lum(col) > .72:          # very light app colour: dark tile, the colour goes to the accent
         top, bot, acc = "#4A4D57", "#17191F", col
     else:
         top, bot, acc = _m.shade(col, .30), _m.shade(col, -.18), _accent(col)
-    # normalise size and centre the symbol on its own bounding box
+    # normalise the glass symbol's size and centre it on its own bounding box
     x0, y0, x1, y1 = bbox(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">{glyph}</svg>')
     k = TARGET / max(x1 - x0, y1 - y0)
-    tx, ty = S / 2 - k * (x0 + x1) / 2, S / 2 - k * (y0 + y1) / 2
-    shape = f'<g transform="translate({tx:.1f} {ty:.1f}) scale({k:.3f})">{glyph}</g>'
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    # with the shapes behind (and in front), the whole group must stay inside the 512 box,
+    # otherwise its outer parts get cut off: shrink it if needed and centre the group
+    extra = "".join(sh for sh, _, _ in spec.get("back", [])) + spec.get("front", "")
+    if extra:
+        u = bbox(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">'
+                 f'<g fill="#fff" stroke="#fff">{extra}</g>{glyph}</svg>')
+        if u:
+            ux0, uy0, ux1, uy1 = u
+            k = min(k, 440 / max(ux1 - ux0, uy1 - uy0))
+            cx, cy = (ux0 + ux1) / 2, (uy0 + uy1) / 2
+    tx, ty = S / 2 - k * cx, S / 2 - k * cy
+    T = f'transform="translate({tx:.1f} {ty:.1f}) scale({k:.3f})"'
     i = Icon(top, bot)
-    i.autocenter = False
-    # soft coloured disc behind the upper right of the symbol, seen blurred through the glass
-    ax, ay = S / 2 + TARGET * .22, S / 2 - TARGET * .20
-    i.solid(f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="{TARGET * .26:.0f}"/>', i.grad(_m.shade(acc, .25), acc), shadow=False)
-    i.glass(shape, alpha=(.80, .52))
+    if spec.get("back") or spec.get("front"):
+        for shape, c1, c2 in spec.get("back", []):
+            i.solid(f'<g {T}>{shape}</g>', i.grad(c1, c2), shadow=False)
+        i.autocenter = spec.get("center") != "glass"   # centre the whole composition (or just the glass)
+    else:
+        i.autocenter = False
+        ax, ay = S / 2 + TARGET * .22, S / 2 - TARGET * .20
+        i.solid(f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="{TARGET * .26:.0f}"/>', i.grad(_m.shade(acc, .25), acc), shadow=False)
+    i.glass(f'<g {T}>{glyph}</g>', alpha=(.80, .52))
+    if spec.get("front"):
+        i.raw(f'<g {T}>{spec["front"]}</g>')
     return i
+
+@make("messages", "Messages")
+def _():
+    i = Icon("#6FEA9A", "#11A043")
+    i.solid('<circle cx="384" cy="128" r="40"/>', i.grad("#FF8A80", "#E5383B"), shadow=False)
+    i.glass('<path d="M164 124h184c40 0 72 32 72 72v112c0 40-32 72-72 72H236l-64 46c-8 6-18 0-18-10v-36c-36-4-62-34-62-72V196c0-40 32-72 72-72z"/>', alpha=(.95, .82))
+    i.raw('<g fill="#11A043"><circle cx="196" cy="252" r="20"/><circle cx="256" cy="252" r="20"/><circle cx="316" cy="252" r="20"/></g>')
+    return i
+
+
+@make("pennib", "Claude")
+def _():
+    i = Icon("#F8AE85", "#C14A2C")
+    i.solid('<path d="M376 96c6 40 26 60 66 66-40 6-60 26-66 66-6-40-26-60-66-66 40-6 60-26 66-66z"/>', i.grad("#FFE27A", "#FFB020"), shadow=False)
+    i.glass('<path d="M352 168a136 136 0 1 0 0 176" fill="none" stroke="#fff" stroke-width="70" stroke-linecap="round"/>')
+    return i
+
 
 _Light = Icon
 
@@ -280,21 +326,40 @@ class _Smoke(_Light):
         super().__init__("#2C2D33", "#0D0E11")
 
     def glass(self, shape, tint="#FFFFFF", alpha=(.78, .48)):
-        # layers drawn as near-solid in the light pack (clock face, pen nib…) stay a bit denser
-        a = (.50, .30) if alpha[0] >= .9 else (.38, .20)
-        return super().glass(shape, tint="#FFFFFF", alpha=a)
+        return super().glass(shape, tint="#FFFFFF", alpha=(.38, .20))
+
+    def grad(self, c1, c2, x2=0, y2=1):
+        # very light solids (paper, calendar tab…) would glow on the graphite tile: tone them down
+        def tone(c):
+            r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
+            whitish = _lum(c) > .80 and max(r, g, b) - min(r, g, b) < 60   # white / pale grey only
+            return _m.shade(c, -.38) if whitish else c
+        return super().grad(tone(c1), tone(c2), x2, y2)
 
     def raw(self, svg):
-        # near-black details (clock hands, calendar date) turn light so they read on smoky glass
-        return super().raw(svg.replace("#1C1C1E", "#F2F2F7"))
+        # near-black details turn light so they read on smoky glass; bright white details are dimmed
+        svg = svg.replace("#1C1C1E", "#E6E8EE")
+        svg = svg.replace('fill="#fff"', 'fill="#C9CDD6"').replace('stroke="#fff"', 'stroke="#C9CDD6"')
+        return super().raw(svg)
 
-def icon(name, dark=False):
+def _nudges():
+    import json
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ios26_nudge.json")
+    return json.load(open(f)) if os.path.exists(f) else {}
+
+NUDGE = _nudges()
+
+def icon(name, dark=False, nudge=True):
+    """nudge: apply the measured centring correction from ios26_nudge.json (tools/center_icons.py)."""
     global Icon
     Icon = _Smoke if dark else _Light
     try:
-        return ICONS[name][1]() if name in ICONS else generic(name)
+        i = ICONS[name][1]() if name in ICONS else generic(name)
     finally:
         Icon = _Light
+    if nudge:
+        i.nudge = tuple(NUDGE.get(name, (0, 0)))
+    return i
 
 def back(dark=False):
     i = _Smoke("", "") if dark else _Light("#9A9CA3", "#5D6068")

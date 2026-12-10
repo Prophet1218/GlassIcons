@@ -1,0 +1,530 @@
+{
+"ai": [
+0,
+0
+],
+"alert": [
+0,
+0
+],
+"antennatv": [
+0,
+0
+],
+"assistant": [
+0,
+0
+],
+"balloon": [
+0,
+0
+],
+"bank": [
+0,
+0
+],
+"bankbuilding": [
+0,
+0
+],
+"barchart": [
+0,
+0
+],
+"battery": [
+0,
+0
+],
+"bellslash": [
+0,
+0
+],
+"bottle": [
+0,
+0
+],
+"briefcase": [
+0,
+0
+],
+"browser": [
+0,
+0
+],
+"brush": [
+0,
+0
+],
+"bubbleheart": [
+0,
+0
+],
+"bubbles2": [
+0,
+0
+],
+"burst": [
+0,
+0
+],
+"calculator": [
+0,
+0
+],
+"calendar": [
+0,
+0
+],
+"camera": [
+0,
+0
+],
+"car": [
+0,
+0
+],
+"cart": [
+0,
+0
+],
+"cast": [
+0,
+0
+],
+"chatspark": [
+0,
+0
+],
+"clapper": [
+0,
+0
+],
+"claws": [
+0,
+0
+],
+"clock": [
+0,
+0
+],
+"cloud": [
+0,
+0
+],
+"cloudlock": [
+0,
+0
+],
+"cloudstar": [
+0,
+0
+],
+"cloudup": [
+0,
+0
+],
+"code": [
+0,
+0
+],
+"compare": [
+0,
+0
+],
+"compass": [
+0,
+0
+],
+"contacts": [
+0,
+0
+],
+"coupon": [
+0,
+0
+],
+"cube": [
+0,
+0
+],
+"cursor": [
+0,
+0
+],
+"disc": [
+0,
+0
+],
+"dotcircle": [
+0,
+0
+],
+"download": [
+0,
+0
+],
+"droplet": [
+0,
+0
+],
+"drumstick": [
+0,
+0
+],
+"dumbbell": [
+0,
+0
+],
+"earbuds": [
+0,
+0
+],
+"equalizer": [
+0,
+0
+],
+"feedback": [
+0,
+0
+],
+"files": [
+0,
+0
+],
+"filmreel": [
+0,
+0
+],
+"filmspark": [
+0,
+0
+],
+"flame": [
+0,
+0
+],
+"food": [
+0,
+0
+],
+"frame": [
+0,
+0
+],
+"fries": [
+0,
+0
+],
+"fuel": [
+0,
+0
+],
+"gallery": [
+0,
+0
+],
+"gamepad": [
+0,
+0
+],
+"glassbrowser": [
+0,
+0
+],
+"headset": [
+0,
+0
+],
+"health": [
+0,
+0
+],
+"hourglass": [
+0,
+0
+],
+"infinity": [
+0,
+0
+],
+"iris": [
+0,
+0
+],
+"keyboard": [
+0,
+0
+],
+"keycap": [
+0,
+0
+],
+"layers": [
+0,
+0
+],
+"lens": [
+0,
+0
+],
+"loyalty": [
+0,
+0
+],
+"lucent": [
+0,
+0
+],
+"lyra": [
+0,
+0
+],
+"mail": [
+0,
+0
+],
+"maps": [
+0,
+0
+],
+"messages": [
+0,
+0
+],
+"monitor": [
+0,
+0
+],
+"music": [
+0,
+0
+],
+"musiccard": [
+0,
+0
+],
+"news": [
+0,
+0
+],
+"notes": [
+0,
+0
+],
+"palm": [
+0,
+0
+],
+"parcel": [
+0,
+0
+],
+"password": [
+0,
+0
+],
+"pennib": [
+0,
+0
+],
+"people": [
+0,
+0
+],
+"phone": [
+0,
+0
+],
+"photoedit": [
+0,
+0
+],
+"photoheart": [
+0,
+0
+],
+"photostack": [
+0,
+0
+],
+"planet": [
+0,
+0
+],
+"popcorn": [
+0,
+0
+],
+"pricetag": [
+0,
+0
+],
+"pushpin": [
+0,
+0
+],
+"puzzle": [
+0,
+0
+],
+"radio": [
+0,
+0
+],
+"receipt": [
+0,
+0
+],
+"recorder": [
+0,
+0
+],
+"remote": [
+0,
+0
+],
+"scanner": [
+0,
+0
+],
+"scissors": [
+0,
+0
+],
+"search": [
+0,
+0
+],
+"security": [
+0,
+0
+],
+"settings": [
+0,
+0
+],
+"share": [
+0,
+0
+],
+"shopping": [
+0,
+0
+],
+"signal": [
+0,
+0
+],
+"simcard": [
+0,
+0
+],
+"sleep": [
+0,
+0
+],
+"smarthome": [
+0,
+0
+],
+"smartphone": [
+0,
+0
+],
+"snowflake": [
+0,
+0
+],
+"speed": [
+0,
+0
+],
+"store": [
+0,
+0
+],
+"storefront": [
+0,
+0
+],
+"subtitles": [
+0,
+0
+],
+"sword": [
+0,
+0
+],
+"textscan": [
+0,
+0
+],
+"themes": [
+0,
+0
+],
+"tips": [
+0,
+0
+],
+"translate": [
+0,
+0
+],
+"trophy": [
+0,
+0
+],
+"truck": [
+0,
+0
+],
+"tv": [
+0,
+0
+],
+"upvote": [
+0,
+0
+],
+"video": [
+0,
+0
+],
+"videocall": [
+0,
+0
+],
+"vitra": [
+0,
+0
+],
+"walkie": [
+0,
+0
+],
+"wallet": [
+0,
+0
+],
+"wallpaper": [
+0,
+0
+],
+"wand": [
+0,
+0
+],
+"watch": [
+0,
+0
+],
+"waveform": [
+0,
+0
+],
+"weather": [
+0,
+0
+]
+}

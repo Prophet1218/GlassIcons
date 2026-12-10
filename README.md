@@ -2,7 +2,7 @@
 
 Átlátszó liquid glass ikoncsomag Androidra (Vivo X300 Ultra, OriginOS gyári launcher), szabványos `appfilter.xml` formátumban — Nova, Lawnchair és más launcherek is felismerik.
 
-**Verzió:** 1.9.0 · 133 ikon, minden appnak saját
+**Verzió:** 1.10.0 · 133 ikon, minden appnak saját
 
 Amelyik apphoz nincs saját ikon (pl. Facebook, Instagram, YouTube), annak az eredeti ikonja kerül egy üveg lapra — ha a launcher ezt támogatja.
 
