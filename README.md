@@ -7,7 +7,7 @@
 Amelyik apphoz nincs saját ikon (pl. Facebook, Instagram, YouTube), annak az eredeti ikonja kerül egy üveg lapra — ha a launcher ezt támogatja.
 
 ## Telepítés
-1. Az APK a GitHub **Actions** fül → legutóbbi „Build APK” futás → *Glass-Icons-apk* alól tölthető le.
+1. Az APK a GitHub **Actions** fül → legutóbbi „Build APK” futás → *GlassIcons-apk* alól tölthető le.
 2. Telepítés után: Kezdőképernyő beállítások → Ikonstílus / Ikoncsomag → **Glass Icons**.
 
 ## Hiányzó appok hozzáadása
