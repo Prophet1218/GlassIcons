@@ -22,6 +22,7 @@ def bbox(svg_text, threshold=24):
         return tuple(v - S // 2 for v in b) if b else None
 
 
+TILE_ALPHA = 1.0  # tile opacity (1 = solid)
 MAX_SIZE = 352   # largest side of a whole composition
 
 class Icon:
@@ -31,6 +32,7 @@ class Icon:
         self.layout = []
         self.autocenter = True
         self.nudge = (0, 0)
+        self.tile_alpha = TILE_ALPHA   # < 1: the tile lets the wallpaper show through a little
 
     def _id(self, p):
         self.n += 1
@@ -61,7 +63,7 @@ class Icon:
         # soft shadow of the glass shape
         self.body.append(f'<g filter="url(#gsh)"><rect width="{S}" height="{S}" fill="#000" mask="url(#{m})"/></g>')
         # tile + earlier layers, blurred, seen through the glass
-        self.body.append(f'<g mask="url(#{m})"><g filter="url(#blur)"><rect x="-64" y="-64" width="640" height="640" fill="url(#bg)"/>{behind}</g></g>')
+        self.body.append(f'<g mask="url(#{m})"><g filter="url(#blur)"><rect x="-64" y="-64" width="640" height="640" fill="url(#bg)" opacity="{self.tile_alpha}"/>{behind}</g></g>')
         self.body.append(f'<rect width="{S}" height="{S}" fill="url(#{g})" mask="url(#{m})"/>')
         # bright rim, strongest on the top edge
         self.body.append(f'<g filter="url(#rim)"><rect width="{S}" height="{S}" fill="url(#rimg)" mask="url(#{m})"/></g>')
@@ -100,7 +102,7 @@ class Icon:
  <clipPath id="cl"><path d="{outer}"/></clipPath>
  {"".join(self.defs)}
 </defs>
-<path d="{outer}" fill="url(#bg)"/>
+<path d="{outer}" fill="url(#bg)" opacity="{self.tile_alpha}"/>
 <g clip-path="url(#cl)"><rect width="{S}" height="{S}" fill="url(#gloss)"/><g transform="translate({self.nudge[0]} {self.nudge[1]}) {tf}">{"".join(self.body)}</g></g>
 </svg>'''
 

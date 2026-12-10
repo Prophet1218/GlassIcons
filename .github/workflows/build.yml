@@ -27,7 +27,7 @@ jobs:
           for f in $(find app/build/outputs/apk -name "*-release.apk"); do
             n=$(basename "$f" -release.apk)          # e.g. app-color-frost
             n=${n#app-}
-            n=${n/mono-/}; n=${n/color-/Color-}
+            n=${n/mono-/}; n=${n/color-/Color-}; n=${n/26darkclear/26-Dark-Clear}
             n=${n/-clear/}; n=${n/clear/}; n=${n/glow/Glow}; n=${n/26dark/26-Dark}; n=${n/ios/iOS}
             n=${n%-}
             mv "$f" "GlassIcons${n:+-$n}-$V.apk"

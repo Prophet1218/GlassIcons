@@ -219,4 +219,14 @@ if __name__ == "__main__":
         render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png", ios26.icon(name, dark=True).svg())
     render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", ios26.back(dark=True))
     render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", ios26.upon())
+    # iOS 26 Dark Clear (smoky glass, tile 85 % opaque so the wallpaper shows through a little)
+    ios26.TILE_ALPHA = 0.85
+    d = f"{out}/color_ios26darkclear"
+    os.makedirs(f"{d}/svg", exist_ok=True)
+    os.makedirs(f"{d}/png", exist_ok=True)
+    for name in G:
+        render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png", ios26.icon(name, dark=True).svg())
+    render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", ios26.back(dark=True))
+    render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", ios26.upon())
+    ios26.TILE_ALPHA = 1.0
     print(len(G), "icons")
