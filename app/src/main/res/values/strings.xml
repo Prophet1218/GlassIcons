@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glass Icons</string>
+    <string name="version_line">Version %1$s · %2$d icons</string>
+    <string name="how_to_apply">Apply it in your launcher\'s icon settings (Home screen → Icon style / Icon pack → Glass Icons).</string>
+    <string name="icons_title">Icons (%d)</string>
+    <string name="apps_title">Apps on this phone</string>
+    <string name="apps_summary">%1$d of %2$d apps have a glass icon</string>
+    <string name="copy_missing">Copy missing apps (%d)</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="missing">missing</string>
+</resources>

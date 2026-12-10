@@ -1,0 +1,27 @@
+# GlassIcons
+
+Átlátszó liquid glass ikoncsomag Androidra (Vivo X300 Ultra, OriginOS gyári launcher), szabványos `appfilter.xml` formátumban — Nova, Lawnchair és más launcherek is felismerik.
+
+**Verzió:** 1.0.0 · 73 ikon
+
+Amelyik apphoz nincs saját ikon (pl. Facebook, Instagram, YouTube), annak az eredeti ikonja kerül egy üveg lapra — ha a launcher ezt támogatja.
+
+## Telepítés
+1. Az APK a GitHub **Actions** fül → legutóbbi „Build APK” futás → *Glass-Icons-apk* alól tölthető le.
+2. Telepítés után: Kezdőképernyő beállítások → Ikonstílus / Ikoncsomag → **Glass Icons**.
+
+## Hiányzó appok hozzáadása
+1. Nyisd meg a Glass Icons appot → **Hiányzó appok másolása**.
+2. Az ismert appoknál az ikon neve már ki van töltve; a sorokat másold be a `tools/mapping.txt`-be (a `?`-eseknél írd be az ikon nevét, ha kell).
+3. Futtasd: `python3 tools/build_appfilter.py` (ez újraírja az appfilter.xml-t és a drawable.xml-t).
+
+## Új ikon
+Az ikonok a `tools/make_icons.py`-ban vannak SVG-ként (átlátszó üveg lap + fehér szimbólum).
+Új ikonhoz adj egy sort a `G` listához; az új appnevet a `tools/hints.txt`-be írd, majd:
+```
+python3 tools/make_icons.py /tmp/out
+cp /tmp/out/png/*.png app/src/main/res/drawable-nodpi/
+cp /tmp/out/svg/*.svg icons-svg/
+python3 tools/build_appfilter.py
+```
+(Kell hozzá: `rsvg-convert`.)

@@ -1,0 +1,119 @@
+# Icon suggestions by app name, used by the app's "Copy missing apps" button.
+# Format:  <icon name> | <app name>      (a * at the end of the name = starts with)
+# Apps left out on purpose (Facebook, Instagram, X, YouTube…) keep their own logo on a glass tile.
+gallery      | Albums
+gallery      | Photos
+shopping     | AliExpress
+car          | Android Auto
+download     | APKMirror*
+music        | BitChord
+browser      | Browser
+food         | Burger King*
+calculator   | Calculator
+calendar     | Calendar
+camera       | Camera
+scanner      | CamScanner
+photoedit    | Canva
+ai           | ChatGPT
+browser      | Chrome
+ai           | Claude
+clock        | Clock
+shopping     | Clubcard Tesco
+wallpaper    | ColorOS*
+compass      | Compass
+disc         | Dial
+hourglass    | Digital Wellbeing
+tv           | Disney+
+battery      | DontKillMyApp
+gamepad      | Dragon Burst
+cloud        | Drive
+share        | EasyShare
+gamepad      | Eneba
+feedback     | Feedback
+files        | File Manager
+browser      | Firefox
+frame        | FrameMock
+earbuds      | Galaxy Buds*
+watch        | Galaxy Wearable
+keyboard     | Gboard
+ai           | Gemini
+code         | GitHub
+glassbrowser | Glass Browser
+subtitles    | GlossaSub
+mail         | Gmail
+search       | Google
+cloud        | Google One
+store        | Google Play Store
+wallet       | Google Wallet
+news         | GSMArena
+gamepad      | GTA 6 Life
+tv           | HBO Max
+music        | Hitster
+wallpaper    | Infinity Wallpaper
+assistant    | Jovi InLife
+food         | KFC*
+shopping     | Kifli
+shopping     | Lidl Plus
+photoedit    | Lightroom
+lucent       | Lucent
+lyra         | Lyra
+maps         | Maps
+food         | McDonald's
+videocall    | Meet
+cloud        | MEGA
+messages     | Messages
+gamepad      | MHOutlanders
+health       | Mi Fitness
+gamepad      | Mirrors High
+shopping     | Mobilvásárlás
+fuel         | MOL Move
+music        | Music
+alert        | National Emergency*
+fuel         | OMV*
+notes        | Origin Notes
+notes        | Notes
+bank         | OTP Bank
+password     | Passwords
+shopping     | PENNY
+phone        | Phone and Contacts
+phone        | Phone
+contacts     | Contacts
+security     | Phone Manager
+compare      | Photo Compare
+briefcase    | Profession
+gamepad      | PS App
+cast         | PS Remote Play
+radio        | Radio1
+recorder     | Recorder
+gamepad      | Roblox
+shopping     | Rossmann
+scanner      | Scan
+settings     | Settings
+simcard      | SIM Toolkit
+tv           | SkyShowtime
+sleep        | Sleep Sounds
+smarthome    | Smart device
+remote       | Smart Remote
+photoedit    | Snapseed
+speed        | Speedtest
+gamepad      | Steam
+wallpaper    | Styles & wallpapers
+wallpaper    | SuperWallpaper*
+bank         | SZEP Card
+signal       | Telekom
+tv           | Telekom TV GO
+themes       | Themes
+tips         | Tips
+translate    | Translate
+store        | V-Appstore
+vitra        | Vitra
+health       | vivo Health
+keyboard     | vivo IME Pro
+camera       | vivo Photography
+monitor      | vivo Remote PC
+walkie       | Walkie-Talkie
+wallpaper    | Walcraft
+weather      | Weather
+keyboard     | WM Keyboard
+iris         | Iris
+messages     | Messages
