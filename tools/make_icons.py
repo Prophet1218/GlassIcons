@@ -121,7 +121,15 @@ def shade(hexc, f):
         r, g, b = (round(c * (1 + f)) for c in (r, g, b))
     return f"#{r:02X}{g:02X}{b:02X}"
 
-def svg(glyph, color=None):
+GLASS = {
+    # name: (top colour, top opacity, bottom colour, bottom opacity, grain)
+    "clear":  ("#C9CED8", .34, "#5A606C", .30, 0),
+    "frost":  ("#C3C8D2", .58, "#666C79", .56, .07),
+    "strong": ("#A9AFBB", .82, "#4E5462", .84, .09),
+}
+
+def svg(glyph, color=None, glass="clear"):
+    t1, o1, t2, o2, grain = GLASS[glass]
     glyph = dedupe(glyph)
     if color:
         stops = (f'<stop offset="0" stop-color="{shade(color, .35)}"/><stop offset=".55" stop-color="{color}"/>'
@@ -132,7 +140,8 @@ def svg(glyph, color=None):
     inner = squircle(S, 24)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">
 <defs>
- <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED8" stop-opacity=".34"/><stop offset="1" stop-color="#5A606C" stop-opacity=".30"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t1}" stop-opacity="{o1}"/><stop offset="1" stop-color="{t2}" stop-opacity="{o2}"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 {grain} 0"/></filter>
  <radialGradient id="sheen" cx=".28" cy=".08" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
  <linearGradient id="rimIn" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
@@ -142,14 +151,14 @@ def svg(glyph, color=None):
  <clipPath id="cl"><path d="{outer}"/></clipPath>
 </defs>
 <path d="{outer}" fill="url(#tile)"/>
-<g clip-path="url(#cl)"><ellipse cx="190" cy="40" rx="300" ry="190" fill="url(#sheen)"/></g>
+<g clip-path="url(#cl)"><rect width="{S}" height="{S}" filter="url(#grain)"/><ellipse cx="190" cy="40" rx="300" ry="190" fill="url(#sheen)"/></g>
 <path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="4"/>
 <g filter="url(#sh)"><rect width="{S}" height="{S}" fill="url(#glyph)" mask="url(#m)"/></g>
 </svg>'''
 
-def back_svg():
+def back_svg(glass="clear"):
     """Empty glass tile, used by launchers to frame apps the pack has no icon for."""
-    return svg("")
+    return svg("", glass=glass)
 
 def upon_svg():
     """Only the rim, drawn over the framed original icon."""
@@ -164,14 +173,15 @@ def render(path_svg, path_png, content, px=256):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
-    os.makedirs(f"{out}/svg", exist_ok=True)
-    os.makedirs(f"{out}/png", exist_ok=True)
     from colors import C, DEFAULT
-    os.makedirs(f"{out}/svg_color", exist_ok=True)
-    os.makedirs(f"{out}/png_color", exist_ok=True)
-    for name, g in G.items():
-        render(f"{out}/svg/{name}.svg", f"{out}/png/{name}.png", svg(g))
-        render(f"{out}/svg_color/{name}.svg", f"{out}/png_color/{name}.png", svg(g, C.get(name, DEFAULT)))
-    render(f"{out}/svg/iconback.svg", f"{out}/png/iconback.png", back_svg())
-    render(f"{out}/svg/iconupon.svg", f"{out}/png/iconupon.png", upon_svg())
+    for glass in GLASS:
+        for style in ("mono", "color"):
+            d = f"{out}/{style}_{glass}"
+            os.makedirs(f"{d}/svg", exist_ok=True)
+            os.makedirs(f"{d}/png", exist_ok=True)
+            for name, g in G.items():
+                render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png",
+                       svg(g, C.get(name, DEFAULT) if style == "color" else None, glass))
+            render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", back_svg(glass))
+            render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", upon_svg())
     print(len(G), "icons")
