@@ -272,11 +272,32 @@ def generic(name):
     i.glass(shape, alpha=(.80, .52))
     return i
 
-def icon(name):
-    return ICONS[name][1]() if name in ICONS else generic(name)
+_Light = Icon
 
-def back():
-    i = Icon("#9A9CA3", "#5D6068")
+class _Smoke(_Light):
+    """Dark mode: graphite tile, smoky glass; only the shapes behind the glass keep their colour."""
+    def __init__(self, top, bot):
+        super().__init__("#2C2D33", "#0D0E11")
+
+    def glass(self, shape, tint="#FFFFFF", alpha=(.78, .48)):
+        # layers drawn as near-solid in the light pack (clock face, pen nib…) stay a bit denser
+        a = (.50, .30) if alpha[0] >= .9 else (.38, .20)
+        return super().glass(shape, tint="#FFFFFF", alpha=a)
+
+    def raw(self, svg):
+        # near-black details (clock hands, calendar date) turn light so they read on smoky glass
+        return super().raw(svg.replace("#1C1C1E", "#F2F2F7"))
+
+def icon(name, dark=False):
+    global Icon
+    Icon = _Smoke if dark else _Light
+    try:
+        return ICONS[name][1]() if name in ICONS else generic(name)
+    finally:
+        Icon = _Light
+
+def back(dark=False):
+    i = _Smoke("", "") if dark else _Light("#9A9CA3", "#5D6068")
     return i.svg()
 
 def upon():

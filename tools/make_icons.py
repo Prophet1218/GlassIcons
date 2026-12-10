@@ -211,4 +211,12 @@ if __name__ == "__main__":
         render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png", ios26.icon(name).svg())
     render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", ios26.back())
     render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", ios26.upon())
+    # iOS 26 Dark (smoky glass)
+    d = f"{out}/color_ios26dark"
+    os.makedirs(f"{d}/svg", exist_ok=True)
+    os.makedirs(f"{d}/png", exist_ok=True)
+    for name in G:
+        render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png", ios26.icon(name, dark=True).svg())
+    render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", ios26.back(dark=True))
+    render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", ios26.upon())
     print(len(G), "icons")
