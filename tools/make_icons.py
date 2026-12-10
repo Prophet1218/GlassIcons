@@ -110,7 +110,7 @@ def svg(glyph):
 <defs>
  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED8" stop-opacity=".34"/><stop offset="1" stop-color="#5A606C" stop-opacity=".30"/></linearGradient>
  <radialGradient id="sheen" cx=".28" cy=".08" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
  <linearGradient id="rimIn" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
  <linearGradient id="glyph" x1="0" y1="100" x2="0" y2="412" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F3F6"/><stop offset="1" stop-color="#C4C9D2"/></linearGradient>
  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{S}" height="{S}"><rect width="{S}" height="{S}" fill="#000"/>{glyph}</mask>
@@ -119,8 +119,7 @@ def svg(glyph):
 </defs>
 <path d="{outer}" fill="url(#tile)"/>
 <g clip-path="url(#cl)"><ellipse cx="190" cy="40" rx="300" ry="190" fill="url(#sheen)"/></g>
-<path d="{inner}" fill="none" stroke="url(#rimIn)" stroke-width="3"/>
-<path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="6"/>
+<path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="4"/>
 <g filter="url(#sh)"><rect width="{S}" height="{S}" fill="url(#glyph)" mask="url(#m)"/></g>
 </svg>'''
 
@@ -132,8 +131,8 @@ def upon_svg():
     """Only the rim, drawn over the framed original icon."""
     outer = squircle(S, 10)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}">
-<defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs>
-<path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="6"/></svg>'''
+<defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient></defs>
+<path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="4"/></svg>'''
 
 def render(path_svg, path_png, content, px=256):
     open(path_svg, "w").write(content)

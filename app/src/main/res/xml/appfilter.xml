@@ -42,4 +42,48 @@
     <item component="ComponentInfo{com.android.bbksoundrecorder/com.android.bbksoundrecorder.SoundRecorder}" drawable="recorder" />
     <item component="ComponentInfo{com.bbk.theme/com.bbk.theme.Theme}" drawable="themes" />
     <item component="ComponentInfo{com.iqoo.secure/com.iqoo.secure.MainActivity}" drawable="security" />
+    <item component="ComponentInfo{com.alibaba.aliexpresshd/com.aliexpress.app.FirstActivity}" drawable="shopping" />
+    <item component="ComponentInfo{com.apkmirror.helper.prod/com.apkmirror.presentation.MainActivity}" drawable="download" />
+    <item component="ComponentInfo{com.music.bitchord/com.music.bitchord.LauncherGlassLight}" drawable="music" />
+    <item component="ComponentInfo{com.expremio.burgerking/com.expremio.mobileapp.MainActivity}" drawable="food" />
+    <item component="ComponentInfo{com.intsig.camscanner/com.intsig.camscanner.mainmenu.mainactivity.MainActivity}" drawable="scanner" />
+    <item component="ComponentInfo{com.canva.editor/com.canva.app.editor.splash.SplashActivity}" drawable="photoedit" />
+    <item component="ComponentInfo{com.anthropic.claude/com.anthropic.claude.mainactivity.MainActivity}" drawable="ai" />
+    <item component="ComponentInfo{hu.tesco.clubcard/com.tesco.clubcard.activity.main.MainActivity}" drawable="shopping" />
+    <item component="ComponentInfo{com.vivo.compass/com.vivo.compass.CalibrationActivity}" drawable="compass" />
+    <item component="ComponentInfo{com.steeben.dial/com.music.bitchord.LauncherDark}" drawable="disc" />
+    <item component="ComponentInfo{com.urbandroid.dontkillmyapp/com.urbandroid.dontkillmyapp.MainActivity}" drawable="battery" />
+    <item component="ComponentInfo{com.dfdx047.dragonburst/com.dfdx047.dragonburst.LauncherActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{com.vivo.easyshare/com.vivo.easyshare.activity.SplashScreenActivity}" drawable="share" />
+    <item component="ComponentInfo{com.eneba.app/com.enebaapp.MainActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{com.bbk.iqoo.feedback/com.bbk.iqoo.feedback.ui.activities.SplashPrivacyActivity}" drawable="feedback" />
+    <item component="ComponentInfo{org.mozilla.firefox/org.mozilla.firefox.AppCool}" drawable="browser" />
+    <item component="ComponentInfo{com.frameflow/com.frameflow.MainActivity}" drawable="frame" />
+    <item component="ComponentInfo{com.samsung.android.app.watchmanager/com.samsung.android.app.watchmanager.setupwizard.SetupWizardWelcomeActivity}" drawable="watch" />
+    <item component="ComponentInfo{com.google.android.inputmethod.latin/com.google.android.libraries.inputmethod.launcher.LauncherActivity}" drawable="keyboard" />
+    <item component="ComponentInfo{com.github.android/com.github.android.main.MainActivity}" drawable="code" />
+    <item component="ComponentInfo{com.example.glassbrowser/com.example.glassbrowser.IconMonoBlue}" drawable="glassbrowser" />
+    <item component="ComponentInfo{com.volkancoban.glossasub/com.volkancoban.glossasub.MainActivity}" drawable="subtitles" />
+    <item component="ComponentInfo{com.google.android.apps.subscriptions.red/com.google.android.apps.subscriptions.red.LauncherActivity}" drawable="cloud" />
+    <item component="ComponentInfo{com.gsmarena.android/com.gsmarena.android.activity.SplashActivity}" drawable="news" />
+    <item component="ComponentInfo{com.ariasolutions.gta6life/com.ariasolutions.gta6life.MainActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{nl.jumbo.hitster/nl.q42.hitster.MainActivity}" drawable="music" />
+    <item component="ComponentInfo{com.swautoma.wallpaper.infinity/com.horizon.infinity.MainActivity}" drawable="wallpaper" />
+    <item component="ComponentInfo{com.vivo.vhome/com.vivo.vhome.ui.VHomeActivity}" drawable="assistant" />
+    <item component="ComponentInfo{com.kfc_hu/com.kfc_polska.ui.main.MainActivity}" drawable="food" />
+    <item component="ComponentInfo{hu.kifli.app/cz.rohlik.app.ui.RohlikActivity}" drawable="shopping" />
+    <item component="ComponentInfo{com.lidl.eci.lidlplus/es.lidlplus.i18n.StandardLauncher}" drawable="shopping" />
+    <item component="ComponentInfo{com.example.glasstube/com.example.glasstube.IconCapsulemonoRed}" drawable="lucent" />
+    <item component="ComponentInfo{com.prophet1218.lyra/com.music.bitchord.LauncherAuroraNote}" drawable="lyra" />
+    <item component="ComponentInfo{com.mcdonalds.mobileapp/com.mcdonalds.mobileapp.SplashActivity}" drawable="food" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.appstate.MegaActivity}" drawable="cloud" />
+    <item component="ComponentInfo{com.android.mms/com.android.mms.ui.ConversationList}" drawable="messages" />
+    <item component="ComponentInfo{com.tencent.mhadv/com.epicgames.unreal.SplashActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{com.xiaomi.wearable/com.xiaomi.fitness.login.SplashActivity}" drawable="health" />
+    <item component="ComponentInfo{com.bandainamcoent.bleach_mh_ww/com.unity3d.player.UnityPlayerActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{telekom.hu.android.mobilvasarlas/hu.telekom.shopping.activities.SplashActivity}" drawable="shopping" />
+    <item component="ComponentInfo{hu.mol.move/hu.mol.core.controller.splash.SplashActivity}" drawable="fuel" />
+    <item component="ComponentInfo{com.comarch.clm.mobileapp.omvhu/com.comarch.clm.mobile.enterprise.omv.hu.OmvHuActivity}" drawable="fuel" />
+    <item component="ComponentInfo{hu.otpbank.mobile/hu.otpbank.mobile.ui.MainActivity}" drawable="bank" />
+    <item component="ComponentInfo{com.google.android.apps.credentialmanager/com.google.android.apps.credentialmanager.launcher.LauncherActivity}" drawable="password" />
 </resources>
