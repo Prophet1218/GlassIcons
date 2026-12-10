@@ -193,4 +193,13 @@ if __name__ == "__main__":
                        svg(g, C.get(name, DEFAULT) if style == "color" else None, glass, veil, glow))
             render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", back_svg(glass, veil))
             render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", upon_svg())
+    # iOS Liquid Glass (colour only)
+    import ios_style
+    d = f"{out}/color_ios"
+    os.makedirs(f"{d}/svg", exist_ok=True)
+    os.makedirs(f"{d}/png", exist_ok=True)
+    for name in G:
+        render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png", ios_style.ios(name))
+    render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", ios_style.back())
+    render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", ios_style.upon())
     print(len(G), "icons")
