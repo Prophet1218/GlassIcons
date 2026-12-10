@@ -2,17 +2,19 @@
 
 Átlátszó liquid glass ikoncsomag Androidra (Vivo X300 Ultra, OriginOS gyári launcher), szabványos `appfilter.xml` formátumban — Nova, Lawnchair és más launcherek is felismerik.
 
-**Verzió:** 1.7.0 · 133 ikon, minden appnak saját
+**Verzió:** 1.8.0 · 133 ikon, minden appnak saját
 
 Amelyik apphoz nincs saját ikon (pl. Facebook, Instagram, YouTube), annak az eredeti ikonja kerül egy üveg lapra — ha a launcher ezt támogatja.
 
-## Öt változat
+## Hat változat
 | | Üveg | Üveg + fátyol + glow |
 |---|---|---|
 | Fehér | GlassIcons | GlassIcons-Glow |
 | Színes | GlassIcons-Color | GlassIcons-Color-Glow |
 
-Plusz: **GlassIcons-Color-iOS** – iOS Liquid Glass stílus (színes lap, üveg szimbólum).
+Plusz:
+- **GlassIcons-Color-iOS** – iOS Liquid Glass stílus (színes lap, üveg szimbólum)
+- **GlassIcons-Color-iOS26** – iOS 26 stílus: rétegzett, matt üveg illusztrációk
 
 Bármelyik egyszerre telepíthető a többivel, a launcherben választasz közülük.
 

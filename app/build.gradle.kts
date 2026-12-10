@@ -11,14 +11,14 @@ android {
         applicationId = "hu.prophet.glassicons"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7.0"
+        versionCode = 9
+        versionName = "1.8.0"
     }
 
-    // Five icon packs from one project:
+    // Six icon packs from one project:
     //   style: white symbols / symbols in each app's colour
     //   glass: plain glass tile / tile with a soft top veil and a glow around the symbol /
-    //          iOS Liquid Glass (coloured tile, glass symbol — colour only)
+    //          iOS Liquid Glass (coloured tile, glass symbol) / iOS 26 (layered glass illustrations) — colour only
     flavorDimensions += listOf("style", "glass")
     productFlavors {
         create("mono") { dimension = "style" }
@@ -26,6 +26,7 @@ android {
         create("clear") { dimension = "glass" }
         create("glow") { dimension = "glass"; applicationIdSuffix = ".glow" }
         create("ios") { dimension = "glass"; applicationIdSuffix = ".ios" }
+        create("ios26") { dimension = "glass"; applicationIdSuffix = ".ios26" }
     }
 
     buildTypes {
@@ -42,10 +43,10 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
-// The iOS style only exists in colour.
+// The iOS styles only exist in colour.
 androidComponents {
     beforeVariants { variant ->
         val flavors = variant.productFlavors.toMap()
-        if (flavors["style"] == "mono" && flavors["glass"] == "ios") variant.enable = false
+        if (flavors["style"] == "mono" && flavors["glass"]?.startsWith("ios") == true) variant.enable = false
     }
 }
