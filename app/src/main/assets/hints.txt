@@ -109,8 +109,14 @@ keyboard|vivo IME Pro
 camera|vivo Photography
 monitor|vivo Remote PC
 walkie|Walkie-Talkie
-wallpaper|Walcraft
+wallpaper|Wallcraft
 weather|Weather
 keyboard|WM Keyboard
 iris|Iris
 messages|Messages
+wallet|Wallet
+wallpaper|Wallpapers
+music|Zenith
+ai|Flow
+remote|AcFreedom
+photoedit|Concat

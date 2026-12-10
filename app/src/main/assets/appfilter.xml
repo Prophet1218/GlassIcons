@@ -86,4 +86,35 @@
     <item component="ComponentInfo{com.comarch.clm.mobileapp.omvhu/com.comarch.clm.mobile.enterprise.omv.hu.OmvHuActivity}" drawable="fuel" />
     <item component="ComponentInfo{hu.otpbank.mobile/hu.otpbank.mobile.ui.MainActivity}" drawable="bank" />
     <item component="ComponentInfo{com.google.android.apps.credentialmanager/com.google.android.apps.credentialmanager.launcher.LauncherActivity}" drawable="password" />
+    <item component="ComponentInfo{com.android.contacts/com.android.dialer.TwelveKeyDialer}" drawable="phone" />
+    <item component="ComponentInfo{ch.want.imagecompare/ch.want.imagecompare.ui.listfolders.SelectImagePoolActivity}" drawable="compare" />
+    <item component="ComponentInfo{hu.profession.app/hu.profession.app.MainActivity}" drawable="briefcase" />
+    <item component="ComponentInfo{com.scee.psxandroid/com.scee.psxandroid.activity.TopActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{com.playstation.remoteplay/com.playstation.remoteplay.RpActivityMain}" drawable="cast" />
+    <item component="ComponentInfo{eu.codeyard.radio1.app/eu.codeyard.radio1.main.MainActivity}" drawable="radio" />
+    <item component="ComponentInfo{com.android.bbksoundrecorder/com.android.activity.ReclistActivity}" drawable="recorder" />
+    <item component="ComponentInfo{com.roblox.client/com.roblox.client.startup.LauncherAliasMain}" drawable="gamepad" />
+    <item component="ComponentInfo{bitnet.hu.rossmann/com.rossmannmobile.MainActivity}" drawable="shopping" />
+    <item component="ComponentInfo{com.vivo.vtouch/com.wibo.bigbang.ocr.ui.SplashActivity}" drawable="scanner" />
+    <item component="ComponentInfo{com.skyshowtime.skyshowtime.google/com.peacocktv.legacy.monolith.main.MainActivity}" drawable="tv" />
+    <item component="ComponentInfo{relax.sleep.relaxation.sleepingsounds/relax.sleep.relaxation.sleepingsounds.activity.LaunchAcrivity}" drawable="sleep" />
+    <item component="ComponentInfo{com.vivo.smartremote/com.vivo.smartremote.ui.MainActivity}" drawable="remote" />
+    <item component="ComponentInfo{com.niksoftware.snapseed/com.google.android.apps.snapseed.WelcomeScreenActivity}" drawable="photoedit" />
+    <item component="ComponentInfo{com.valvesoftware.android.steam.community/com.valvesoftware.android.steam.community.MainActivity}" drawable="gamepad" />
+    <item component="ComponentInfo{hu.otp.szepapp/hu.otpbank.mobile.ui.StartupActivity}" drawable="bank" />
+    <item component="ComponentInfo{hu.telekom.telekomapp/com.telekom.oneapp.launcher.components.launcher.LauncherActivity}" drawable="signal" />
+    <item component="ComponentInfo{hu.telekom.telekomtv/com.telekom.splashui.splash.SplashActivity}" drawable="tv" />
+    <item component="ComponentInfo{com.vivo.Tips/com.vivo.Tips.MainActivity}" drawable="tips" />
+    <item component="ComponentInfo{com.bbk.appstore/com.bbk.appstore.ui.AppStore}" drawable="store" />
+    <item component="ComponentInfo{com.example.glasskeyboard/com.example.glasskeyboard.SettingsActivity}" drawable="vitra" />
+    <item component="ComponentInfo{com.vivo.health/com.vivo.health.main.activity.GuideActivity}" drawable="health" />
+    <item component="ComponentInfo{com.vivo.symmetry/com.vivo.symmetry.launch.SplashActivity}" drawable="camera" />
+    <item component="ComponentInfo{com.wasimaster.wmkeyboard/com.wasimaster.wmkeyboard.app.LauncherFullName}" drawable="keyboard" />
+    <item component="ComponentInfo{com.google.android.apps.walletnfcrel/com.google.commerce.tapandpay.android.wallet.WalletActivity}" drawable="wallet" />
+    <item component="ComponentInfo{com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.picker.CategoryPickerActivity}" drawable="wallpaper" />
+    <item component="ComponentInfo{com.wallpaperscraft.wallpaper/com.wallpaperscraft.wallpaper.feature.main.MainActivity}" drawable="wallpaper" />
+    <item component="ComponentInfo{com.zeux.zenith/com.music.zenith.LauncherDefault}" drawable="music" />
+    <item component="ComponentInfo{com.google.android.apps.labs.whisk/com.google.android.apps.labs.whisk.MainActivity}" drawable="ai" />
+    <item component="ComponentInfo{com.broadlink.acfreedom/cn.com.broadlink.unify.app.main.activity.LoadingActivity}" drawable="remote" />
+    <item component="ComponentInfo{app.concat.editor/android.app.NativeActivity}" drawable="photoedit" />
 </resources>
