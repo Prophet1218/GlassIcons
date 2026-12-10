@@ -92,6 +92,9 @@ G = {
  "glassbrowser": f'<circle cx="256" cy="256" r="136" {F}/><g {H} stroke-width="16"><ellipse cx="256" cy="256" rx="54" ry="122"/><path d="M138 216h236M138 296h236M256 134v244"/></g>',
 }
 
+from glyphs_more import MORE
+G.update(MORE)
+
 def dedupe(glyph):
     """A later stroke-width on the same tag overrides the preset one."""
     def fix(m):
