@@ -11,20 +11,19 @@ android {
         applicationId = "hu.prophet.glassicons"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.5.0"
+        versionCode = 7
+        versionName = "1.6.0"
     }
 
-    // Six icon packs from one project:
+    // Four icon packs from one project:
     //   style: white symbols / symbols in each app's colour
-    //   glass: clear / frosted / strongly frosted tile
+    //   glass: plain glass tile / tile with a soft top veil and a glow around the symbol
     flavorDimensions += listOf("style", "glass")
     productFlavors {
         create("mono") { dimension = "style" }
         create("color") { dimension = "style"; applicationIdSuffix = ".color" }
         create("clear") { dimension = "glass" }
-        create("frost") { dimension = "glass"; applicationIdSuffix = ".frost" }
-        create("strong") { dimension = "glass"; applicationIdSuffix = ".strong" }
+        create("glow") { dimension = "glass"; applicationIdSuffix = ".glow" }
     }
 
     buildTypes {

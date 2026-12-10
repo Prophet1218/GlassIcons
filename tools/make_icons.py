@@ -123,13 +123,19 @@ def shade(hexc, f):
 
 GLASS = {
     # name: (top colour, top opacity, bottom colour, bottom opacity, grain)
-    "clear":  ("#C9CED8", .34, "#5A606C", .30, 0),
-    "frost":  ("#C3C8D2", .58, "#666C79", .56, .07),
-    "strong": ("#A9AFBB", .82, "#4E5462", .84, .09),
+    "clear": ("#C9CED8", .34, "#5A606C", .30, 0),
 }
 
-def svg(glyph, color=None, glass="clear"):
+# Pack variants: (glass, veil on the top of the tile, glow strength around the symbol)
+VARIANTS = {
+    "clear": ("clear", False, 0.0),
+    "glow":  ("clear", True, 0.55),
+}
+
+def svg(glyph, color=None, glass="clear", veil=False, glow=0.0):
     t1, o1, t2, o2, grain = GLASS[glass]
+    VEIL = (f'<rect width="{S}" height="{S}" fill="url(#veil)"/><rect width="{S}" height="{S}" fill="url(#base)"/>') if veil else ""
+    GLOW = (f'<g filter="url(#glow)" opacity="{glow}"><rect width="{S}" height="{S}" fill="url(#glyph)" mask="url(#m)"/></g>') if glow else ""
     glyph = dedupe(glyph)
     if color:
         stops = (f'<stop offset="0" stop-color="{shade(color, .35)}"/><stop offset=".55" stop-color="{color}"/>'
@@ -148,17 +154,20 @@ def svg(glyph, color=None, glass="clear"):
  <linearGradient id="glyph" x1="0" y1="100" x2="0" y2="412" gradientUnits="userSpaceOnUse">{stops}</linearGradient>
  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{S}" height="{S}"><rect width="{S}" height="{S}" fill="#000"/>{glyph}</mask>
  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="10" result="b"/><feFlood flood-color="#000" flood-opacity=".35"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".20"/><stop offset=".24" stop-color="#fff" stop-opacity=".09"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="22"/></filter>
  <clipPath id="cl"><path d="{outer}"/></clipPath>
 </defs>
 <path d="{outer}" fill="url(#tile)"/>
-<g clip-path="url(#cl)"><rect width="{S}" height="{S}" filter="url(#grain)"/><ellipse cx="190" cy="40" rx="300" ry="190" fill="url(#sheen)"/></g>
+<g clip-path="url(#cl)"><rect width="{S}" height="{S}" filter="url(#grain)"/>{VEIL}<ellipse cx="190" cy="40" rx="300" ry="190" fill="url(#sheen)"/></g>
 <path d="{outer}" fill="none" stroke="url(#rim)" stroke-width="4"/>
-<g filter="url(#sh)"><rect width="{S}" height="{S}" fill="url(#glyph)" mask="url(#m)"/></g>
+{GLOW}<g filter="url(#sh)"><rect width="{S}" height="{S}" fill="url(#glyph)" mask="url(#m)"/></g>
 </svg>'''
 
-def back_svg(glass="clear"):
+def back_svg(glass="clear", veil=False):
     """Empty glass tile, used by launchers to frame apps the pack has no icon for."""
-    return svg("", glass=glass)
+    return svg("", glass=glass, veil=veil)
 
 def upon_svg():
     """Only the rim, drawn over the framed original icon."""
@@ -174,14 +183,14 @@ def render(path_svg, path_png, content, px=256):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
     from colors import C, DEFAULT
-    for glass in GLASS:
+    for variant, (glass, veil, glow) in VARIANTS.items():
         for style in ("mono", "color"):
-            d = f"{out}/{style}_{glass}"
+            d = f"{out}/{style}_{variant}"
             os.makedirs(f"{d}/svg", exist_ok=True)
             os.makedirs(f"{d}/png", exist_ok=True)
             for name, g in G.items():
                 render(f"{d}/svg/{name}.svg", f"{d}/png/{name}.png",
-                       svg(g, C.get(name, DEFAULT) if style == "color" else None, glass))
-            render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", back_svg(glass))
+                       svg(g, C.get(name, DEFAULT) if style == "color" else None, glass, veil, glow))
+            render(f"{d}/svg/iconback.svg", f"{d}/png/iconback.png", back_svg(glass, veil))
             render(f"{d}/svg/iconupon.svg", f"{d}/png/iconupon.png", upon_svg())
     print(len(G), "icons")

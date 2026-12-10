@@ -28,7 +28,7 @@ jobs:
             n=$(basename "$f" -release.apk)          # e.g. app-color-frost
             n=${n#app-}
             n=${n/mono-/}; n=${n/color-/Color-}
-            n=${n/-clear/}; n=${n/clear/}; n=${n/frost/Frost}; n=${n/strong/FrostPlus}
+            n=${n/-clear/}; n=${n/clear/}; n=${n/glow/Glow}
             n=${n%-}
             mv "$f" "GlassIcons${n:+-$n}-$V.apk"
           done
